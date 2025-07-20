@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/Buy">Buy</a>
+        <a href="/Purchases">Purchases</a>
+        <a href="/Help">Help</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <h2>My Sell List</h2>
+    <p>Help: If you want to edit any item, just click on the item name you wish to edit.</p>
+
+    <form action="/addItem" method="GET" class="center-button-form">
+        <button type="submit">Add</button>
+    </form>
+
+    <section style="margin-top: 3rem; text-align: center;">
+        <h3 style="color: rgb(9, 9, 9);">Items For Sale</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each items}}
+                <tr>
+                    <td>
+                        <a href="/editItem/{{itemId}}" class="edit-link">{{itemName}}</a>
+                    </td>
+                    <td>{{category}}</td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </section>
+
+</body>
+</html>
