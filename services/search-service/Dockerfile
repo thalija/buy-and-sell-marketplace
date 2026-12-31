@@ -1,8 +1,8 @@
 FROM node:22-slim
 WORKDIR /app
-COPY package*.json ./
+COPY --chown=node:node package*.json ./
 RUN npm ci
-COPY . .
+COPY --chown=node:node . .
 RUN npm run build
 USER node
 CMD ["npm", "start"]
