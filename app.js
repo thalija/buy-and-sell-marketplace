@@ -8,6 +8,7 @@ const exphbs = require('express-handlebars');
 
 const app = express();
 const PORT = 3000;
+const SEARCH_SERVICE_URL = process.env.SEARCH_SERVICE_URL || 'http://127.0.0.1:3008';
 
 app.use(express.static('public'));
 
@@ -182,6 +183,48 @@ app.get('/editItem/:id', async (req, res) => {
     res.render('editItem', { item: rows[0] });
   } catch (err) {
     res.status(500).send('Database error: ' + err.message);
+  }
+});
+
+
+// Browse items that other users are selling.
+// The search itself is done by the search service in services/search-service.
+app.get('/buy', async (req, res) => {
+  if (!req.session.user) {
+    return res.redirect('/login');
+  }
+
+  const category = typeof req.query.category === 'string' ? req.query.category : '';
+  let conn;
+
+  try {
+    conn = await db.getConnection();
+    const rows = await conn.query('SELECT DISTINCT category FROM ItemsForSale ORDER BY category');
+    const categories = rows.map(row => ({
+      name: row.category,
+      selected: row.category === category
+    }));
+
+    let items = [];
+    if (category) {
+      const url = new URL('/search', SEARCH_SERVICE_URL);
+      url.searchParams.set('category', category);
+      const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+      if (!response.ok) {
+        throw new Error(`Search service returned ${response.status}`);
+      }
+      const results = await response.json();
+      items = results
+        .filter(item => item.userId !== req.session.user.id)
+        .map(item => ({ ...item, price: item.price.toFixed(2) }));
+    }
+
+    res.render('buy', { categories, category, items });
+  } catch (err) {
+    console.error('Buy page error:', err);
+    res.status(500).send('Search is not available right now. Please try again.');
+  } finally {
+    if (conn) conn.release();
   }
 });
 
