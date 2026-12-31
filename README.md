@@ -24,6 +24,12 @@ Open http://localhost:3000 and log in with a demo account:
 
 To delete the database and start again, run `docker compose down -v`.
 
+## Try it
+
+1. Log in as `demo_buyer`.
+2. Click **Buy**, choose **Furniture** and search. A desk lamp and an office chair appear. Your own items are left out.
+3. Go to **Home**, then add, edit and delete an item.
+
 ## What works
 
 - [x] Log in and log out
@@ -42,6 +48,18 @@ To delete the database and start again, run `docker compose down -v`.
 | Database | `db/` | Ahmed Thalij |
 
 When someone searches on the Buy page, the main app calls the search service over HTTP. The service queries the database and returns the matching items as JSON.
+
+`docker compose up` starts all three parts. The database is created from `db/schema.sql` and filled with demo data from `db/seed.sql`. Settings come from `.env`, and `.env.example` lists them.
+
+## Known limitations
+
+Run this project only on your own computer for now. These fixes are planned:
+
+- Move the session secret out of the code
+- Release database connections when a query fails
+- Hide database details from error messages
+- Update packages that have security alerts
+- Add the missing pages. The Register, Purchases and Help links do not work yet.
 
 ## Credits
 
