@@ -1,110 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Login</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f4f4f4;
-      color: #333;
-    }
+<h2>Login To Your Buy and Sell System</h2>
 
-    h2 {
-      text-align: center;
-      margin-top: 2rem;
-    }
+<form action="/login" method="POST" class="main-form">
+    {{#if error}}<p class="error">{{error}}</p>{{/if}}
 
-    form {
-      background-color: #fff;
-      max-width: 400px;
-      margin: 2rem auto;
-      padding: 2rem;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    }
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" autocomplete="username" required>
 
-    label {
-      font-weight: bold;
-      display: block;
-      margin-bottom: 0.5rem;
-    }
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
 
-    input[type="text"],
-    input[type="password"] {
-      width: 100%;
-      padding: 0.5rem;
-      margin-bottom: 1rem;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 1rem;
-    }
+    <div class="button-group">
+        <button type="submit">Login</button>
+    </div>
+</form>
 
-    button {
-      background-color: #4CAF50;
-      color: white;
-      border: none;
-      padding: 0.75rem 1.5rem;
-      font-size: 1rem;
-      border-radius: 4px;
-      cursor: pointer;
-      width: 100%;
-      transition: background-color 0.3s;
-    }
+<p><a href="/register">Register New Account</a></p>
 
-    button:hover {
-      background-color: #45a049;
-    }
-
-    p {
-      text-align: center;
-    }
-
-    a {
-      color: #4CAF50;
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .info-paragraphs {
-      max-width: 400px;
-      margin: 2rem auto;
-      text-align: center;
-      color: #666;
-    }
-
-    .info-paragraphs p {
-      margin-bottom: 0.5rem;
-    }
-  </style>
-</head>
-<body>
-
-  <h2>Login To Your Buy and Sell System</h2>
-
-  <form action="/login" method="POST">
-    {{#if error}}<p style="color:red;">{{error}}</p>{{/if}}
-
-    <label>Username:</label>
-    <input type="text" name="username" required>
-
-    <label>Password:</label>
-    <input type="password" name="password" required>
-
-    <button type="submit">Login</button>
-  </form>
-
-  <p><a href="/register">Register New Account</a></p>
-
-  <div class="info-paragraphs">
-    <p>Sell goods you no longer need!</p>
-    <p>Buy goods you need!</p>
-    <p>Track and organize your purchases and sales in one place!</p>
-  </div>
-
-</body>
-</html>
+<p>Sell goods you no longer need!</p>
+<p>Buy goods you need!</p>

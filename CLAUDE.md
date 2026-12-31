@@ -24,6 +24,7 @@ Do not change `src/` there without asking. Make changes in the main app or the `
 - Use `db.query()`, which returns its connection even when a query fails.
 - Protect pages with `requireLogin`. Check item fields with `validateItem.js`.
 - Let route errors reach the error handler in `app.js`. It logs the details and shows users a plain message.
+- Pages hold only their own content. `views/layouts/main.hbs` adds the page shell and menu. Pass a `title` to `res.render`.
 - Escape output with `{{ }}`. Use `{{{ }}}` only for the layout body.
 
 ## Workflow
