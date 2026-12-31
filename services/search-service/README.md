@@ -2,13 +2,14 @@
 
 Finds items for sale by category.
 
-**Written by a CS361 teammate.** Ahmed Thalij integrated it into this project. The code in `src/` is the teammate's work, unchanged.
+**Written by a teammate on the course project.** Ahmed Thalij integrated it into this project. The code in `src/` is the teammate's work, unchanged.
 
 Changes made during integration:
 
 - Added a `Dockerfile` and `.env.example`
 - Removed the scripts that started a separate test database, because the project's `docker-compose.yml` now does that
 - Updated packages that had security alerts
+- Took the course code out of the package name
 - Rewrote this README
 
 ## API

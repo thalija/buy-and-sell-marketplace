@@ -1,4 +1,4 @@
-# CS361 Buy and Sell
+# Buy and Sell Marketplace
 
 A course project: users log in and manage items they want to sell.
 Express 5, Handlebars, MariaDB. Routes are in `app.js`, pages in `views/`, database files in `db/`.

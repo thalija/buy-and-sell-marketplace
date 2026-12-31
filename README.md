@@ -1,6 +1,6 @@
-# CS361 Buy and Sell
+# Buy and Sell Marketplace
 
-A web app where people list things they want to sell and browse what others are selling. I built it for CS361 (Software Engineering I) at Oregon State University.
+A web app where people list things they want to sell and browse what others are selling. I built it for a software engineering course at Oregon State University.
 
 Built with Node.js, Express, Handlebars and MariaDB. The search service uses TypeScript.
 
@@ -9,8 +9,8 @@ Built with Node.js, Express, Handlebars and MariaDB. The search service uses Typ
 You need Docker.
 
 ```bash
-git clone https://github.com/thalija/cs361-project.git
-cd cs361-project
+git clone https://github.com/thalija/buy-and-sell-marketplace.git
+cd buy-and-sell-marketplace
 cp .env.example .env
 docker compose up --build
 ```
@@ -38,14 +38,14 @@ To delete the database and start again, run `docker compose down -v`.
 | Part | Folder | Built by |
 |---|---|---|
 | Main app | this folder | Ahmed Thalij |
-| Search service | `services/search-service/` | A CS361 teammate |
+| Search service | `services/search-service/` | A teammate |
 | Database | `db/` | Ahmed Thalij |
 
 When someone searches on the Buy page, the main app calls the search service over HTTP. The service queries the database and returns the matching items as JSON.
 
 ## Credits
 
-The search service was written by a teammate in CS361. I integrated it into this system: I connected it to the Buy page and the shared database, and set it up to run with Docker. See [its README](services/search-service/README.md).
+The search service was written by a teammate on the course project. I integrated it into this system: I connected it to the Buy page and the shared database, and set it up to run with Docker. See [its README](services/search-service/README.md).
 
 ## Work on the code
 

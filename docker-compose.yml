@@ -1,4 +1,4 @@
-name: cs361-buy-and-sell
+name: buy-and-sell-marketplace
 
 services:
   db:

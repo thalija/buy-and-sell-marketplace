@@ -1,5 +1,5 @@
 {
-  "name": "cs361-buy-and-sell",
+  "name": "buy-and-sell-marketplace",
   "version": "1.0.0",
   "main": "app.js",
   "scripts": {
