@@ -3,3 +3,6 @@ node_modules
 .git
 services
 db
+test
+docs
+.github

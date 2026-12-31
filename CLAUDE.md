@@ -8,6 +8,7 @@ Express 5, Handlebars, MariaDB. Routes are in `app.js`, pages in `views/`, datab
 - First time: `cp .env.example .env`, then `echo "SESSION_SECRET=$(openssl rand -hex 32)" >> .env`
 - Run everything: `docker compose up --build`, then open http://localhost:3000
 - Run only the main app outside Docker: `docker compose up -d --build --wait db search`, `npm install`, `npm start`
+- Tests: `npm test`. They need the `db` and `search` containers, and remove what they add.
 - After changing `db/schema.sql` or `db/seed.sql`: `docker compose down -v`, then start again
 - Demo logins are in the README.
 
