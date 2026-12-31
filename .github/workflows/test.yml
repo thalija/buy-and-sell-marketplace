@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Start everything as the README says
+        run: |
+          cp .env.example .env
+          echo "SESSION_SECRET=$(openssl rand -hex 32)" >> .env
+          docker compose up -d --build --wait
+          curl -fsS --retry 10 --retry-delay 2 --retry-all-errors -o /dev/null http://localhost:3000/login
+      - name: Install and test
+        run: |
+          npm ci
+          npm test
+      - name: Show logs
+        if: failure()
+        run: docker compose logs

@@ -4,7 +4,7 @@
   "main": "app.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --env-file-if-exists=.env --test --test-timeout=30000 --test-force-exit"
   },
   "keywords": [],
   "author": "",

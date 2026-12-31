@@ -9,7 +9,7 @@ const validateItem = require('./validateItem');
 
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const SEARCH_SERVICE_URL = process.env.SEARCH_SERVICE_URL || 'http://127.0.0.1:3008';
 const { SESSION_SECRET } = process.env;
 

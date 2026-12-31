@@ -2,6 +2,8 @@
 
 A web app where people list things they want to sell and browse what others are selling. I built it for a software engineering course at Oregon State University.
 
+![The Buy page showing search results](docs/buy.png)
+
 Built with Node.js, Express, Handlebars and MariaDB. The search service uses TypeScript.
 
 ## Run it
@@ -73,3 +75,12 @@ docker compose up -d --build --wait db search
 npm install
 npm start
 ```
+
+To run the tests, start the database and the search service as above, then:
+
+```bash
+npm install
+npm test
+```
+
+The tests create their own users and remove them at the end. GitHub also runs them on every pull request.
