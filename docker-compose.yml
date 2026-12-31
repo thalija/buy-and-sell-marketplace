@@ -40,6 +40,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ${DB_NAME}
       SEARCH_SERVICE_URL: http://search:3008
+      SESSION_SECRET: ${SESSION_SECRET:?Add SESSION_SECRET to .env. See README.md}
     ports:
       - "127.0.0.1:3000:3000"
     depends_on:

@@ -5,7 +5,7 @@ Express 5, Handlebars, MariaDB. Routes are in `app.js`, pages in `views/`, datab
 
 ## Commands
 
-- First time: `cp .env.example .env`
+- First time: `cp .env.example .env`, then `echo "SESSION_SECRET=$(openssl rand -hex 32)" >> .env`
 - Run everything: `docker compose up --build`, then open http://localhost:3000
 - Run only the main app outside Docker: `docker compose up -d --build --wait db search`, `npm install`, `npm start`
 - After changing `db/schema.sql` or `db/seed.sql`: `docker compose down -v`, then start again
@@ -21,8 +21,9 @@ Do not change `src/` there without asking. Make changes in the main app or the `
 - CommonJS and plain Express. Ask before adding a package.
 - Use `?` placeholders for every SQL value.
 - Get the user ID from the session, never from the request. Every item query that changes data also filters by `userId`.
-- Release database connections in `finally`.
-- Log error details on the server. Show users a plain message.
+- Use `db.query()`, which returns its connection even when a query fails.
+- Protect pages with `requireLogin`. Check item fields with `validateItem.js`.
+- Let route errors reach the error handler in `app.js`. It logs the details and shows users a plain message.
 - Escape output with `{{ }}`. Use `{{{ }}}` only for the layout body.
 
 ## Workflow
