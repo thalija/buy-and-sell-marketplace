@@ -12,6 +12,7 @@ You need Docker.
 git clone https://github.com/thalija/buy-and-sell-marketplace.git
 cd buy-and-sell-marketplace
 cp .env.example .env
+echo "SESSION_SECRET=$(openssl rand -hex 32)" >> .env
 docker compose up --build
 ```
 
@@ -53,13 +54,11 @@ When someone searches on the Buy page, the main app calls the search service ove
 
 ## Known limitations
 
-Run this project only on your own computer for now. These fixes are planned:
+Run this project only on your own computer for now. These parts are missing:
 
-- Move the session secret out of the code
-- Release database connections when a query fails
-- Hide database details from error messages
-- Update packages that have security alerts
 - Add the missing pages. The Register, Purchases and Help links do not work yet.
+- Store sessions in the database. Restarting the app logs everyone out.
+- Add HTTPS, which the app would need before going online
 
 ## Credits
 
