@@ -17,6 +17,15 @@ CREATE TABLE IF NOT EXISTS ItemsForSale (
   FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS Wishlist (
+  userId INT NOT NULL,
+  itemId INT NOT NULL,
+  savedAt TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (userId, itemId),
+  FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (itemId) REFERENCES ItemsForSale(itemId) ON DELETE CASCADE
+);
+
 -- The search service reads items through this view.
 CREATE OR REPLACE VIEW Buy AS
 SELECT itemId, userId, itemName, category, price, location, status, description

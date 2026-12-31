@@ -1,48 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Add Item</title>
-    <link rel="stylesheet" href="/style.css">
-</head>
-<body>
+<h2>Add Item For Sale</h2>
 
-    <nav>
-        <a href="/home">Home</a>
-        <a href="/Buy">Buy</a>
-        <a href="/Purchases">Purchases</a>
-        <a href="/Help">Help</a>
-        <a href="/logout">Logout</a>
-    </nav>
+<form action="/addItem" method="POST" class="main-form">
+    {{#if error}}<p class="error">{{error}}</p>{{/if}}
 
-    <h2>Add Item For Sale</h2>
+    <label for="itemName">Item Name:</label>
+    <input type="text" id="itemName" name="itemName" maxlength="100" value="{{item.itemName}}" required>
 
-    <form action="/addItem" method="POST" class="main-form">
-        {{#if error}}<p style="color:red;">{{error}}</p>{{/if}}
+    <label for="category">Category:</label>
+    <input type="text" id="category" name="category" maxlength="35" value="{{item.category}}" required>
 
-        <label for="itemName">Item Name:</label>
-        <input type="text" id="itemName" name="itemName" maxlength="100" value="{{item.itemName}}" required>
+    <label for="price">Price:</label>
+    <input type="number" id="price" name="price" min="0" max="99999999.99" step="0.01" value="{{item.price}}" required>
 
-        <label for="category">Category:</label>
-        <input type="text" id="category" name="category" maxlength="35" value="{{item.category}}" required>
+    <label for="location">Location:</label>
+    <input type="text" id="location" name="location" maxlength="254" value="{{item.location}}" required>
 
-        <label for="price">Price:</label>
-        <input type="number" id="price" name="price" min="0" max="99999999.99" step="0.01" value="{{item.price}}" required>
+    <label for="status">Status:</label>
+    <input type="text" id="status" name="status" maxlength="35" value="{{item.status}}" required>
 
-        <label for="location">Location:</label>
-        <input type="text" id="location" name="location" maxlength="254" value="{{item.location}}" required>
+    <label for="description">Description:</label>
+    <textarea id="description" name="description" maxlength="500" required>{{item.description}}</textarea>
 
-        <label for="status">Status:</label>
-        <input type="text" id="status" name="status" maxlength="35" value="{{item.status}}" required>
-
-        <label for="description">Description:</label>
-        <textarea id="description" name="description" maxlength="500" required>{{item.description}}</textarea>
-
-        <div class="button-group">
-            <button type="submit">Add Item</button>
-            <a href="/home">Back</a>
-        </div>
-    </form>
-
-</body>
-</html>
+    <div class="button-group">
+        <button type="submit">Add Item</button>
+        <a href="/home">Back</a>
+    </div>
+</form>

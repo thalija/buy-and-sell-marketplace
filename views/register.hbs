@@ -1,0 +1,16 @@
+<h2>Register New Account</h2>
+
+<form action="/register" method="POST" class="main-form">
+    {{#if error}}<p class="error">{{error}}</p>{{/if}}
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" value="{{username}}" minlength="3" maxlength="50" pattern="[A-Za-z0-9_]+" title="Letters, numbers and underscores" autocomplete="username" required>
+
+    <label for="password">Password (at least 8 characters):</label>
+    <input type="password" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+
+    <div class="button-group">
+        <button type="submit">Register</button>
+        <a href="/login">Back to login</a>
+    </div>
+</form>

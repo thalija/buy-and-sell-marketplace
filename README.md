@@ -23,22 +23,23 @@ Open http://localhost:3000 and log in with a demo account:
 | `demo_seller` | `demo-password` |
 | `demo_buyer` | `demo-password` |
 
-To delete the database and start again, run `docker compose down -v`.
+To delete the database and start again, run `docker compose down -v`. Do this after an update that changes `db/schema.sql`.
 
 ## Try it
 
 1. Log in as `demo_buyer`.
 2. Click **Buy**, choose **Furniture** and search. A desk lamp and an office chair appear. Your own items are left out.
-3. Go to **Home**, then add, edit and delete an item.
+3. Click **Save** next to an item, then open **Wishlist** to see it.
+4. Go to **Home**, then add, edit and delete an item.
+5. Log out and register your own account.
 
 ## What works
 
-- [x] Log in and log out
-- [x] Add, edit and delete your own items
-- [x] Browse other people's items by category
-- [ ] Register a new account
-- [ ] Wishlist
-- [ ] Help page
+- Log in and log out
+- Add, edit and delete your own items
+- Browse other people's items by category
+- Save items to a wishlist
+- Register a new account
 
 ## How it fits together
 
@@ -54,9 +55,8 @@ When someone searches on the Buy page, the main app calls the search service ove
 
 ## Known limitations
 
-Run this project only on your own computer for now. These parts are missing:
+Run this project only on your own computer for now. Still to do:
 
-- Add the missing pages. The Register, Purchases and Help links do not work yet.
 - Store sessions in the database. Restarting the app logs everyone out.
 - Add HTTPS, which the app would need before going online
 
